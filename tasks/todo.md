@@ -19,12 +19,12 @@ Scaffold `site/` and write the first version of the generator with the shared ty
 - **Files:** `site/package.json`, `site/scripts/build-catalog.ts`, `site/scripts/parse-plugin.ts`, `site/src/catalog-types.ts`, `.gitignore`
 - **Scope:** M
 
-### - [ ] Task 2: Show the catalog as cards
+### - [x] Task 2: Show the catalog as cards
 
 - **Acceptance:**
-  - [ ] The page shows a card for each artifact, in the default order from R2, with loading and error states.
-  - [ ] Buttons copy the install and marketplace commands and confirm the copy.
-  - [ ] All interface text comes from `en.json`.
+  - [x] The page shows a card for each artifact, in the default order from R2, with loading and error states.
+  - [x] Buttons copy the install and marketplace commands and confirm the copy.
+  - [x] All interface text comes from `en.json`.
 - **Verify:** `npm run test:e2e`, plus a visual check in light and dark themes at 320 px
 - **Depends on:** 1
 - **Files:** `site/index.html`, `site/src/main.ts`, `site/src/views/search-view.ts`, `site/src/i18n/i18n.ts`, `site/src/styles.css`
@@ -35,7 +35,7 @@ Scaffold `site/` and write the first version of the generator with the shared ty
 - **Acceptance:**
   - [ ] Pull requests run all checks and never deploy.
   - [ ] A push to `main` deploys, and only the deploy job has Pages permissions.
-  - [ ] The footer links to the commit the site was built from.
+  - [x] The footer links to the commit the site was built from.
 - **Verify:** workflow run on a pull request; browser tests pass at the `/ai-marketplace/` base path
 - **Depends on:** 2
 - **Files:** `.github/workflows/site.yml`, `site/vite.config.ts`, `site/src/views/footer.ts`
@@ -43,8 +43,8 @@ Scaffold `site/` and write the first version of the generator with the shared ty
 
 ### Checkpoint A
 
-- [ ] The production build shows the real `hello-world` artifacts.
-- [ ] `claude plugin validate . --strict` still passes.
+- [x] The production build shows the real `hello-world` artifacts.
+- [x] `claude plugin validate . --strict` still passes.
 - [ ] Human review of the look and layout.
 
 ## Phase 2: Full catalog
