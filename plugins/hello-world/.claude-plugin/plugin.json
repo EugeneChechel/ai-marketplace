@@ -1,0 +1,12 @@
+{
+  "name": "hello-world",
+  "version": "0.1.0",
+  "description": "Minimal example plugin with a single greeting skill",
+  "author": {
+    "name": "Gene Chechel",
+    "url": "https://github.com/EugeneChechel"
+  },
+  "repository": "https://github.com/EugeneChechel/ai-marketplace",
+  "license": "AGPL-3.0-only",
+  "keywords": ["example", "starter"]
+}

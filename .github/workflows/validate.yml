@@ -1,0 +1,38 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Validate marketplace
+        run: claude plugin validate . --strict
+
+      - name: Validate each plugin
+        run: |
+          for dir in plugins/*/; do
+            claude plugin validate "$dir" --strict
+          done
+
+      # Catches problems validation misses, such as a missing plugin directory.
+      - name: Install every listed plugin
+        run: |
+          claude plugin marketplace add ./
+          marketplace=$(jq -r '.name' .claude-plugin/marketplace.json)
+          for plugin in $(jq -r '.plugins[].name' .claude-plugin/marketplace.json); do
+            claude plugin install "${plugin}@${marketplace}"
+          done
+          claude plugin list

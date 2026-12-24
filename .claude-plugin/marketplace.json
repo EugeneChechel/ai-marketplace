@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "gene-ai-tools",
+  "description": "A collection of Claude Code plugins by Gene Chechel",
+  "owner": {
+    "name": "Gene Chechel",
+    "url": "https://github.com/EugeneChechel"
+  },
+  "plugins": [
+    {
+      "name": "hello-world",
+      "source": "./plugins/hello-world",
+      "description": "Minimal example plugin with a single greeting skill",
+      "category": "examples"
+    }
+  ]
+}
