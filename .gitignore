@@ -3,3 +3,7 @@ node_modules/
 .env
 .env.*
 .claude/settings.local.json
+site/dist/
+site/public/data/
+site/playwright-report/
+site/test-results/
