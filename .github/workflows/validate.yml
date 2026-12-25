@@ -13,10 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install Claude Code
-        run: npm install -g @anthropic-ai/claude-code
+        run: npm install -g @anthropic-ai/claude-code@2.1.358
 
       - name: Validate marketplace
         run: claude plugin validate . --strict
@@ -26,6 +28,15 @@ jobs:
           for dir in plugins/*/; do
             claude plugin validate "$dir" --strict
           done
+
+      - name: Check links, references, and dependencies
+        run: python3 scripts/check-plugins.py
+
+      - name: Test the agent guard
+        run: python3 scripts/test_agent_guard.py
+
+      - name: Test the spec linter
+        run: node --test scripts/*.test.mjs
 
       # Catches problems validation misses, such as a missing plugin directory.
       - name: Install every listed plugin

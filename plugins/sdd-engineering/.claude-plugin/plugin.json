@@ -1,0 +1,32 @@
+{
+  "name": "sdd-engineering",
+  "version": "1.0.0",
+  "description": "Spec Driven Development workflow: agents that write the spec, plan, implement, and verify, with your approval at every gate",
+  "author": {
+    "name": "Gene Chechel",
+    "url": "https://github.com/EugeneChechel"
+  },
+  "repository": "https://github.com/EugeneChechel/ai-marketplace",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "sdd",
+    "spec-driven-development",
+    "planning",
+    "agents",
+    "workflow"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "version": "^1.0.0"
+    }
+  ]
+}

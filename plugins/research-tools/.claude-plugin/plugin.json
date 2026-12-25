@@ -1,0 +1,17 @@
+{
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "A read-only research agent that answers one question from a repository or the web, with evidence and sources",
+  "author": {
+    "name": "Gene Chechel",
+    "url": "https://github.com/EugeneChechel"
+  },
+  "repository": "https://github.com/EugeneChechel/ai-marketplace",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "research",
+    "agent",
+    "documentation",
+    "citations"
+  ]
+}
