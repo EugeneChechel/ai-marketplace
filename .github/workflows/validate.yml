@@ -35,7 +35,7 @@ jobs:
       - name: Test the agent guard
         run: python3 scripts/test_agent_guard.py
 
-      - name: Test the spec linter
+      - name: Test the plugin scripts
         run: node --test scripts/*.test.mjs
 
       # Catches problems validation misses, such as a missing plugin directory.

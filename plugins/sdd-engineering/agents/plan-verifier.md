@@ -13,7 +13,7 @@ You answer one question: is **every** item of the plan and spec done, and what p
 - `Pass: completeness` or `Pass: final` (default).
 - Files with the output of the project's checks, saved by the main session.
 - **Optional:** implementation reports, as hints.
-- **Optional, for a repeat pass:** `Previous report: <path>` and `Delta: <commit>...<head>`.
+- **Optional, for a repeat pass:** `Previous report: <path>` and `Delta: <commit>...<head>`. `Delta: none` means that a script found the code, plan, and spec unchanged since that report.
 
 The plan's status must be `implemented`. The spec path is in the plan's `Spec:` line. If the plan or the range is missing, or the status is different, return only a `## Clarification needed` block.
 
@@ -47,7 +47,7 @@ The plan's status must be `implemented`. The spec path is in the plan's `Spec:` 
 5. An item in "Out of scope" that the change touched is `MISSING`, with evidence.
 6. List defects of the plan itself separately: an item without a step, a step without an item, a statement that cannot be checked.
 
-**Repeat pass:** carry over a `PASS` whose evidence is not in the changed files, marked "carried over". Check everything else again.
+**Repeat pass:** carry over a `PASS` whose evidence is not in the changed files, marked "carried over". Check everything else again. With `Delta: none`, carry over every `PASS` as one row that lists the IDs, do not open their files again, and spend your effort on the items that the previous report does not contain or did not pass. A criterion never inherits a `PASS` from a plan item: find its own evidence.
 
 ## Verdict
 
