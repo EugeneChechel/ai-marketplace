@@ -7,6 +7,7 @@ const commit = execFileSync("git", ["rev-parse", "HEAD"], {
 
 export default defineConfig({
   base: "/ai-marketplace/",
+  build: { license: { fileName: "licenses.md" } },
   define: { "import.meta.env.VITE_COMMIT": JSON.stringify(commit) },
   test: { include: ["tests/unit/**/*.test.ts"] },
 });

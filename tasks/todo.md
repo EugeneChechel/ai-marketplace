@@ -51,6 +51,8 @@ Scaffold `site/` and write the first version of the generator with the shared ty
 
 ### - [ ] Task 4: Parse agents, commands, hooks, and MCP servers
 
+Agents are done. Commands, hooks, MCP servers, and custom component paths remain.
+
 - **Acceptance:**
   - [ ] All six types follow the id rules and source locations in R1.
   - [ ] Paths and inline definitions in `plugin.json` are read; unrecognized components are recorded.
@@ -78,12 +80,12 @@ Scaffold `site/` and write the first version of the generator with the shared ty
 
 ## Phase 3: Search
 
-### - [ ] Task 6: Search in English
+### - [x] Task 6: Search in English
 
 - **Acceptance:**
-  - [ ] Results follow the R2 rules for matching, ranking, typos, filler words, and empty queries.
-  - [ ] Cards highlight matches safely and show an excerpt for full-text matches.
-  - [ ] At least 90% of the English queries return the expected artifact in the top three.
+  - [x] Results follow the R2 rules for matching, ranking, typos, filler words, and empty queries.
+  - [x] Cards highlight matches safely and show an excerpt for full-text matches.
+  - [x] At least 90% of the English queries return the expected artifact in the top three. Tested with 20 queries on the real catalog, until the fixture from Task 5 exists.
 - **Verify:** `npm test && npm run test:e2e`
 - **Depends on:** 2, 5
 - **Files:** `site/src/search/search.ts`, `site/src/search/normalize.ts`, `site/src/search/highlight.ts`, `site/data/stop-words.en.json`, `site/src/views/search-view.ts`
@@ -100,12 +102,12 @@ Scaffold `site/` and write the first version of the generator with the shared ty
 - **Files:** `site/src/search/synonyms.ts`, `site/data/synonyms.uk.json`, `site/data/stop-words.uk.json`, `site/src/search/normalize.ts`
 - **Scope:** M
 
-### - [ ] Task 8: Filter results and share them by URL
+### - [x] Task 8: Filter results and share them by URL
 
 - **Acceptance:**
-  - [ ] Type and category filters combine as described in R3.
-  - [ ] Opening a copied URL restores the query and filters; Back and Forward work.
-  - [ ] The result count is visible and announced to screen readers.
+  - [x] Type and category filters combine as described in R3.
+  - [x] Opening a copied URL restores the query and filters; Back and Forward work.
+  - [x] The result count is visible and announced to screen readers.
 - **Verify:** `npm run test:e2e`
 - **Depends on:** 6
 - **Files:** `site/src/router.ts`, `site/src/views/filters.ts`, `site/src/views/search-view.ts`, `site/src/search/search.ts`

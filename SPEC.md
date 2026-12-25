@@ -74,7 +74,7 @@ interface Artifact {
 ### R2. Search
 
 - Search runs in the browser and updates as the user types.
-- Matching is by keyword. An artifact appears if it matches at least one meaningful word; artifacts that match more words rank higher.
+- Matching is by keyword. An artifact appears if it matches at least one meaningful word; artifacts that match more words rank higher, and a word in the name, keywords, or description counts twice.
 - Field weight, highest first: name, keywords, description, full text.
 - Words match by prefix. Words of five or more characters also tolerate a small typo.
 - Filler words in both languages are ignored, including the "I need a skill for" pattern. If only filler words remain, the full list is shown.
@@ -90,7 +90,8 @@ interface Artifact {
 
 ### R3. Cards and filters
 
-- A card shows type, name, description, plugin, version, and the matched text highlighted. When the match is only in the full text, the card shows a short excerpt.
+- A card shows type, name, description, plugin, version, and the matched text highlighted. A long description is shortened, with a button that shows the rest. When the match is not visible, the card shows a short excerpt.
+- Until artifact pages exist (R4), the name links to the source on GitHub.
 - A copy button copies `/plugin install <plugin>@gene-ai-tools`. The marketplace name comes from `marketplace.json`.
 - The page also shows the one-time `/plugin marketplace add EugeneChechel/ai-marketplace` command.
 - Users can filter by type and category. Several values within one filter widen the results; the two filters combined narrow them.

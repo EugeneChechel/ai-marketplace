@@ -26,5 +26,8 @@
     "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"
+  },
+  "dependencies": {
+    "minisearch": "7.3.0"
   }
 }

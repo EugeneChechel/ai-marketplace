@@ -5,9 +5,10 @@ import { onTestFinished } from "vitest";
 
 export const MARKETPLACE = ".claude-plugin/marketplace.json";
 export const MANIFEST = "plugins/demo/.claude-plugin/plugin.json";
+export const AGENT = "plugins/demo/agents/checker.md";
 export const SKILL = "plugins/demo/skills/review/SKILL.md";
 
-/** A valid marketplace with one plugin and one skill. */
+/** A valid marketplace with one plugin, one skill, and one agent. */
 export const validFiles: Record<string, string> = {
   [MARKETPLACE]: JSON.stringify({
     name: "test-tools",
@@ -21,6 +22,8 @@ export const validFiles: Record<string, string> = {
   }),
   "plugins/demo/README.md": "# Demo\n\nReads a [guide](docs/guide.md).",
   "plugins/demo/CHANGELOG.md": "## 1.2.0\n\n- Faster startup",
+  [AGENT]:
+    "---\nname: checker\ndescription: Checks plans\ntools: Read\n---\n\nYou check plans.",
   [SKILL]:
     "---\nname: review\ndescription: Reviews code\n---\n\n# Review\n\nCheck the `diff`.",
 };

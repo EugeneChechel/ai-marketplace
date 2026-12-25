@@ -7,6 +7,9 @@
   --border: light-dark(#d3dbd8, #34403d);
   --accent: light-dark(#0b6b57, #6fd3ba);
   --command: light-dark(#e9eeec, #29322f);
+  --control: light-dark(#74827e, #7d8c88);
+  --selected: light-dark(#dcefe9, #1f3f38);
+  --mark: light-dark(#ffe9a3, #5c4a0c);
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
@@ -78,6 +81,105 @@ button:hover {
   outline-offset: 2px;
 }
 
+.search {
+  display: block;
+  margin-top: 1rem;
+}
+
+.search > label {
+  display: block;
+  margin-bottom: 0.375rem;
+}
+
+.search > input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--control);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.125rem;
+}
+
+.search > input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin-top: 1rem;
+}
+
+.filter {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filter legend {
+  padding: 0;
+  margin-bottom: 0.375rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+}
+
+.chip:has(:checked) {
+  border-color: var(--accent);
+  background: var(--selected);
+}
+
+.chip input {
+  accent-color: var(--accent);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  min-height: 2rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+.empty {
+  margin-top: 1rem;
+}
+
+mark {
+  border-radius: 0.125rem;
+  background: var(--mark);
+  color: inherit;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
@@ -115,8 +217,41 @@ button:hover {
   overflow-wrap: anywhere;
 }
 
+.card h3 a {
+  color: inherit;
+  text-decoration-color: var(--border);
+  text-underline-offset: 0.2em;
+}
+
+.card h3 a:hover {
+  text-decoration-color: currentcolor;
+}
+
+.card-excerpt {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.more {
+  align-self: start;
+  min-height: 1.5rem;
+  margin-top: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.more:hover {
+  text-decoration: underline;
+}
+
+.card-install {
+  margin-top: auto;
+}
+
 .card-description {
-  margin-bottom: auto;
   overflow-wrap: anywhere;
 }
 
