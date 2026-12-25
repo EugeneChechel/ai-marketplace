@@ -28,10 +28,19 @@ export function parsePlugin(
   const plugin = attempt(() => readPlugin(root, entry));
   if (!plugin) return [];
 
-  const skills = findSkillFiles(root, entry.directory).map((file) =>
-    attempt(() => readSkill(root, file, plugin)),
-  );
-  return [plugin, ...skills.filter((skill) => skill !== undefined)];
+  const components = [
+    ...findSkillFiles(root, entry.directory).map((file) =>
+      attempt(() =>
+        readComponent(root, file, plugin, "skill", basename(dirname(file))),
+      ),
+    ),
+    ...findAgentFiles(root, entry.directory).map((file) =>
+      attempt(() =>
+        readComponent(root, file, plugin, "agent", basename(file, ".md")),
+      ),
+    ),
+  ];
+  return [plugin, ...components.filter((component) => component !== undefined)];
 }
 
 function readPlugin(
@@ -67,17 +76,24 @@ function readPlugin(
   };
 }
 
-function readSkill(root: string, file: string, plugin: Artifact): Artifact {
+/** Reads a skill or an agent: frontmatter with a description, then Markdown. */
+function readComponent(
+  root: string,
+  file: string,
+  plugin: Artifact,
+  type: "skill" | "agent",
+  defaultName: string,
+): Artifact {
   const { fields, body } = readMarkdown(root, file);
   const name =
     fields["name"] === undefined
-      ? basename(dirname(file))
+      ? defaultName
       : requireString(file, fields, "name");
 
   return {
     ...plugin,
-    id: `${plugin.name}/skill/${name}`,
-    type: "skill",
+    id: `${plugin.name}/${type}/${name}`,
+    type,
     name,
     description: requireString(file, fields, "description"),
     sourcePath: file,
@@ -94,6 +110,15 @@ function findSkillFiles(root: string, directory: string): string[] {
         .map((name) => `${skillsDirectory}/${name}/SKILL.md`)
     : [`${directory}/SKILL.md`];
   return candidates.filter((file) => existsSync(join(root, file)));
+}
+
+function findAgentFiles(root: string, directory: string): string[] {
+  const agentsDirectory = `${directory}/agents`;
+  if (!existsSync(join(root, agentsDirectory))) return [];
+  return readdirSync(join(root, agentsDirectory))
+    .filter((name) => name.endsWith(".md"))
+    .sort()
+    .map((name) => `${agentsDirectory}/${name}`);
 }
 
 function readKeywords(file: string, value: unknown): string[] {

@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { generateCatalog } from "../../scripts/generate-catalog.ts";
 import {
+  AGENT,
   createMarketplace,
   MANIFEST,
   MARKETPLACE,
@@ -11,7 +12,7 @@ import {
 const json = JSON.stringify;
 
 describe("generateCatalog", () => {
-  it("lists a plugin and its skill with metadata", () => {
+  it("lists a plugin, its skill, and its agent with metadata", () => {
     const { catalog, problems } = generateCatalog(createMarketplace());
 
     expect(problems).toEqual([]);
@@ -42,8 +43,32 @@ describe("generateCatalog", () => {
           sourcePath: SKILL,
           searchText: "Review Check the diff.",
         },
+        {
+          id: "demo/agent/checker",
+          type: "agent",
+          name: "checker",
+          plugin: "demo",
+          version: "1.2.0",
+          description: "Checks plans",
+          category: "quality",
+          keywords: ["sample"],
+          sourcePath: AGENT,
+          searchText: "You check plans.",
+        },
       ],
     });
+  });
+
+  it("uses the file name when an agent has no name and skips other files", () => {
+    const root = createMarketplace({
+      [AGENT]: "---\ndescription: Checks plans\n---\nBody",
+      "plugins/demo/agents/notes.txt": "Not an agent",
+    });
+    const { catalog, problems } = generateCatalog(root);
+    expect(problems).toEqual([]);
+    expect(
+      catalog.artifacts.filter(({ type }) => type === "agent"),
+    ).toMatchObject([{ id: "demo/agent/checker" }]);
   });
 
   it("lists the real hello-world plugin", () => {
@@ -53,7 +78,11 @@ describe("generateCatalog", () => {
 
     expect(problems).toEqual([]);
     expect(catalog.artifacts.map(({ id }) => id)).toEqual(
-      expect.arrayContaining(["hello-world", "hello-world/skill/hello"]),
+      expect.arrayContaining([
+        "hello-world",
+        "hello-world/skill/hello",
+        "sdd-engineering/agent/spec-creator",
+      ]),
     );
   });
 
@@ -81,6 +110,7 @@ describe("generateCatalog", () => {
     const root = createMarketplace({
       [SKILL]:
         "---\r\nname: review\r\ndescription: Reviews code\r\n---\r\nBody",
+      [AGENT]: undefined,
       "plugins/demo/README.md": undefined,
       "plugins/demo/CHANGELOG.md": undefined,
     });
@@ -177,6 +207,12 @@ describe("generateCatalog", () => {
       "skill has no description",
       { [SKILL]: "---\nname: review\n---\nBody" },
       SKILL,
+      /"description"/,
+    ],
+    [
+      "agent has no description",
+      { [AGENT]: "---\nname: checker\n---\nBody" },
+      AGENT,
       /"description"/,
     ],
     ["skill has no frontmatter", { [SKILL]: "# Review" }, SKILL, /frontmatter/],
