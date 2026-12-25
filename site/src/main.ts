@@ -21,7 +21,10 @@ async function showCatalog(): Promise<void> {
 }
 
 async function loadCatalog(): Promise<Catalog> {
-  const response = await fetch(`${import.meta.env.BASE_URL}data/catalog.json`);
+  // The commit in the URL stops browsers from showing a cached catalog of an older build.
+  const response = await fetch(
+    `${import.meta.env.BASE_URL}data/catalog.json?v=${import.meta.env.VITE_COMMIT}`,
+  );
   if (!response.ok)
     throw new Error(`Catalog request failed with status ${response.status}`);
   return (await response.json()) as Catalog;
