@@ -1,0 +1,24 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "A read-only agent that reviews a diff against your architecture rules and reports only confirmed violations",
+  "author": {
+    "name": "Gene Chechel",
+    "url": "https://github.com/EugeneChechel"
+  },
+  "repository": "https://github.com/EugeneChechel/ai-marketplace",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "architecture",
+    "code-review",
+    "agent",
+    "onion-architecture",
+    "frontend"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    }
+  ]
+}

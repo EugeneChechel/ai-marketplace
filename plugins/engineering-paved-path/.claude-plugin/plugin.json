@@ -1,0 +1,12 @@
+{
+  "name": "engineering-paved-path",
+  "version": "1.0.0",
+  "description": "Shared engineering skills for TypeScript projects: React, Next.js, Fastify, Drizzle, PostgreSQL, architecture, testing, and security",
+  "author": {
+    "name": "Gene Chechel",
+    "url": "https://github.com/EugeneChechel"
+  },
+  "repository": "https://github.com/EugeneChechel/ai-marketplace",
+  "license": "AGPL-3.0-only",
+  "keywords": ["react", "nextjs", "fastify", "typescript", "architecture", "testing", "security"]
+}

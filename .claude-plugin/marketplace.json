@@ -12,6 +12,30 @@
       "source": "./plugins/hello-world",
       "description": "Minimal example plugin with a single greeting skill",
       "category": "examples"
+    },
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "description": "Shared engineering skills for TypeScript projects: React, Next.js, Fastify, Drizzle, PostgreSQL, architecture, testing, and security",
+      "category": "engineering"
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "description": "A read-only research agent that answers one question from a repository or the web, with evidence and sources",
+      "category": "research"
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "A read-only agent that reviews a diff against your architecture rules and reports only confirmed violations",
+      "category": "code-review"
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "Spec Driven Development workflow: agents that write the spec, plan, implement, and verify, with your approval at every gate",
+      "category": "workflow"
     }
   ]
 }
