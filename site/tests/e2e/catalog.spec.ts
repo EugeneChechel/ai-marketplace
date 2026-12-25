@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const CATALOG = "**/data/catalog.json";
+const CATALOG = "**/data/catalog.json?v=*";
 const INSTALL = "/plugin install hello-world@gene-ai-tools";
 
 test("shows a card for every artifact, plugins first", async ({
@@ -19,6 +19,19 @@ test("shows a card for every artifact, plugins first", async ({
   });
   await expect(skill).toContainText("in hello-world");
   await expect(skill).toContainText(INSTALL);
+});
+
+test("requests the catalog of its own build, not a cached older one", async ({
+  page,
+}) => {
+  const request = page.waitForRequest(/catalog\.json/);
+  await page.goto("./");
+  const version = new URL((await request).url()).searchParams.get("v");
+
+  expect(version).toMatch(/^[0-9a-f]{40}$/);
+  await expect(
+    page.getByRole("link", { name: /Built from commit/ }),
+  ).toHaveAttribute("href", new RegExp(`/commit/${version}$`));
 });
 
 test("copies the install and marketplace commands", async ({
