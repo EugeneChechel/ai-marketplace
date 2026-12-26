@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "gene-ai-tools",
-  "description": "A collection of Claude Code plugins by Gene Chechel",
+  "name": "gene-ai-tools-stable",
+  "description": "Stable channel of gene-ai-tools: verified releases only",
   "owner": {
     "name": "Gene Chechel",
     "url": "https://github.com/EugeneChechel"

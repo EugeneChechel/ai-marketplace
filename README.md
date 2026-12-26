@@ -1,4 +1,6 @@
-# gene-ai-tools
+# gene-ai-tools-stable
+
+> **Stable channel.** This branch holds the last verified release of every plugin. New versions appear on [`main`](https://github.com/EugeneChechel/ai-marketplace) first.
 
 A [Claude Code](https://code.claude.com/docs) plugin marketplace.
 
@@ -7,8 +9,8 @@ A [Claude Code](https://code.claude.com/docs) plugin marketplace.
 In a Claude Code session, add the marketplace and install a plugin:
 
 ```
-/plugin marketplace add EugeneChechel/ai-marketplace
-/plugin install sdd-engineering@gene-ai-tools
+/plugin marketplace add EugeneChechel/ai-marketplace#stable
+/plugin install sdd-engineering@gene-ai-tools-stable
 ```
 
 If you don't have a GitHub SSH key and cloning fails, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` before starting Claude Code.
@@ -27,13 +29,13 @@ Start with `sdd-engineering` for the whole workflow. The other plugins also work
 
 ## Updates
 
-Auto-update is off by default. To turn it on, run `/plugin`, open **Marketplaces**, select `gene-ai-tools`, and enable auto-update.
+Auto-update is off by default. To turn it on, run `/plugin`, open **Marketplaces**, select `gene-ai-tools-stable`, and enable auto-update.
 
 To update manually, run these commands in your shell:
 
 ```bash
-claude plugin marketplace update gene-ai-tools
-claude plugin update sdd-engineering@gene-ai-tools
+claude plugin marketplace update gene-ai-tools-stable
+claude plugin update sdd-engineering@gene-ai-tools-stable
 ```
 
 ## Security
