@@ -54,6 +54,35 @@ node --test scripts/*.test.mjs
    claude plugin tag ./plugins/<your-plugin> --push
    ```
 
+## Promote a release to stable
+
+The `stable` branch is the stable channel. It is a copy of a released state with its own marketplace name, `gene-ai-tools-stable`, because Claude Code cannot register two marketplaces with the same name. Do not merge `main` into it.
+
+1. Run the smoke eval on the release that you want to promote. It calls a model and costs about $1:
+
+   ```bash
+   node evals/orders-export/run.mjs --plugins plugins --expect <version>
+   ```
+
+2. Replace the plugins on `stable` with the released ones, then push:
+
+   ```bash
+   git switch stable
+   git rm -rq plugins && git checkout sdd-engineering--v<version> -- plugins
+   git commit -m "release: promote sdd-engineering <version> to stable"
+   git push origin stable
+   ```
+
+   If the release adds or removes a plugin, update `.claude-plugin/marketplace.json` on `stable` too, and keep its `name`.
+3. Update the channel table in `README.md` on `main`.
+4. Rehearse the rollback. This uses a temporary configuration and calls no model:
+
+   ```bash
+   evals/rollback.sh <stable version> <latest version>
+   ```
+
+Dependencies resolve to the highest release tag in range, in both channels. A new `engineering-paved-path` 1.x therefore reaches stable users as well, so release a risky change to a dependency as a new major version.
+
 ## Rename or remove a plugin
 
 Changing a plugin's `name` breaks existing installs. Add a top-level `renames` map to `marketplace.json` that maps the old name to the new one, or to `null` if the plugin was removed. Never delete old `renames` entries.

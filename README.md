@@ -36,6 +36,28 @@ claude plugin marketplace update gene-ai-tools
 claude plugin update sdd-engineering@gene-ai-tools
 ```
 
+## Channels
+
+| Channel | Marketplace name | Add it with | `sdd-engineering` |
+| :- | :- | :- | :- |
+| Latest | `gene-ai-tools` | `/plugin marketplace add EugeneChechel/ai-marketplace` | 1.1.0 |
+| Stable | `gene-ai-tools-stable` | `/plugin marketplace add EugeneChechel/ai-marketplace#stable` | 1.0.0 |
+
+Latest gets every release first. Stable moves only to a release that has proved itself, so it is the version to return to when a new one causes problems.
+
+**Roll back to stable.** Run these commands in your shell, then restart Claude Code. If you installed the plugin for one project, add `--scope project` or `--scope local` to the `install` and `uninstall` commands.
+
+```bash
+claude plugin marketplace add EugeneChechel/ai-marketplace#stable
+claude plugin uninstall sdd-engineering@gene-ai-tools --prune --yes
+claude plugin install sdd-engineering@gene-ai-tools-stable
+claude plugin list
+```
+
+`--prune` also removes the dependencies that came from the latest channel. Do not keep both channels enabled at once: every agent and hook would load twice. Finish or restart an open `run-plan` first, because 1.0.0 cannot resume a run that 1.1.0 started.
+
+What a run costs, before and after 1.1.0: [docs/COST-BASELINE.md](docs/COST-BASELINE.md).
+
 ## Security
 
 Plugins can run code with your user privileges. Review a plugin before you install it. To report a vulnerability, see [SECURITY.md](SECURITY.md).
